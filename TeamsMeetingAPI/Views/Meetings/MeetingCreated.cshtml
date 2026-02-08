@@ -1,0 +1,29 @@
+﻿@using Microsoft.Graph.Models
+@model OnlineMeeting
+
+<h2>Meeting Created Successfully!</h2>
+
+@if (Model != null)
+{
+    <p><strong>Subject:</strong> @Model.Subject</p>
+
+    <p>
+        <strong>Join URL:</strong><br />
+        <a href="@Model.JoinWebUrl" target="_blank">@Model.JoinWebUrl</a>
+    </p>
+
+    <p>
+        <strong>Start:</strong> @Model.StartDateTime?.ToString("f") ?? "N/A"
+    </p>
+    <p>
+        <strong>End:</strong> @Model.EndDateTime?.ToString("f") ?? "N/A"
+    </p>
+
+    <a href="@(Url.Action("Create", "Meetings"))" class="btn btn-secondary mt-3">
+        Create Another
+    </a>
+}
+else
+{
+    <p>Error: Meeting details not available.</p>
+}
